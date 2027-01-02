@@ -35,17 +35,22 @@
   .arrow.prev { left: 20px; }
   .arrow.next { right: 20px; }
 
-  /* New Year 2027 */
+  /* New Year 2027 - separate first slide */
   .ny-bar { background: #2b3a9c; color: #ffd54a; text-align: center; padding: 8px 20px; font-size: 15px; font-weight: bold; letter-spacing: .5px; }
-  .ny-overlay { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 20px; background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.45)); pointer-events: none; animation: nyFade 1.4s ease both; }
-  .ny-overlay img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 5px solid #ffd54a; box-shadow: 0 0 25px rgba(255,213,74,.8); margin-bottom: 14px; animation: nyPop 1s ease both; }
-  .ny-overlay .ny-small { font-size: 20px; letter-spacing: 3px; text-transform: uppercase; color: #b9e36a; }
-  .ny-overlay h1 { font-size: 64px; margin: 6px 0; color: #ffd54a; text-shadow: 0 3px 12px rgba(0,0,0,.7); animation: nyGlow 2s ease-in-out infinite alternate; }
-  .ny-overlay .ny-welcome { font-size: 26px; font-weight: bold; }
-  .ny-overlay .ny-by { margin-top: 10px; font-size: 16px; color: #eee; }
-  @keyframes nyFade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes nyPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  @keyframes nyGlow { from { text-shadow: 0 0 8px #ffd54a, 0 3px 12px rgba(0,0,0,.7); } to { text-shadow: 0 0 26px #ffd54a, 0 3px 12px rgba(0,0,0,.7); } }
+  .ny-slide { display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 20px;
+    background:
+      radial-gradient(circle at 15% 25%, rgba(255,213,74,.28) 0, transparent 30%),
+      radial-gradient(circle at 85% 75%, rgba(132,181,34,.40) 0, transparent 38%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,.12) 0, transparent 20%),
+      linear-gradient(135deg, #0b1f5c 0%, #2b3a9c 55%, #1f7a3a 100%); }
+  .ny-content { max-width: 900px; animation: nyFade 1.2s ease both; }
+  .ny-content img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 5px solid #ffd54a; box-shadow: 0 0 28px rgba(255,213,74,.85); margin-bottom: 14px; }
+  .ny-small { font-size: 20px; letter-spacing: 3px; text-transform: uppercase; color: #b9e36a; }
+  .ny-content h1 { font-size: 64px; margin: 8px 0; color: #ffd54a; text-shadow: 0 3px 12px rgba(0,0,0,.6); animation: nyGlow 2s ease-in-out infinite alternate; }
+  .ny-welcome { font-size: 26px; font-weight: bold; color: #ffffff; }
+  .ny-by { margin-top: 12px; font-size: 16px; color: #e6ecff; }
+  @keyframes nyFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes nyGlow { from { text-shadow: 0 0 8px #ffd54a, 0 3px 12px rgba(0,0,0,.6); } to { text-shadow: 0 0 26px #ffd54a, 0 3px 12px rgba(0,0,0,.6); } }
 
   section { padding: 50px 60px; }
   h2 { text-align: center; color: #2b3a9c; margin-bottom: 30px; }
@@ -165,10 +170,11 @@
     .t-item, .t-item:nth-child(even) { width: 100%; left: 0; padding-left: 50px; padding-right: 10px; text-align: left; }
     .t-item:nth-child(odd)::after, .t-item:nth-child(even)::after { left: 11px; right: auto; }
     footer { padding: 30px 20px 0; }
-    .ny-overlay h1 { font-size: 34px; }
-    .ny-overlay .ny-welcome { font-size: 18px; }
-    .ny-overlay img { width: 90px; height: 90px; }
-    .ny-overlay .ny-small { font-size: 14px; }
+    .ny-content h1 { font-size: 32px; }
+    .ny-welcome { font-size: 18px; }
+    .ny-content img { width: 90px; height: 90px; }
+    .ny-small { font-size: 13px; }
+    .ny-by { font-size: 13px; }
   }
 </style>
 </head>
@@ -203,18 +209,20 @@
 
 <div class="slider" id="home">
   <div class="slides" id="slides">
+    <div class="slide ny-slide">
+      <div class="ny-content">
+        <img src="ceo.jpg" alt="Chaudhry Muhammad Ashraf">
+        <div class="ny-small">Welcome to Wahid Group</div>
+        <h1>Happy New Year 2027</h1>
+        <div class="ny-welcome">Towards Excellence, Together</div>
+        <div class="ny-by">Best wishes from Chaudhry Muhammad Ashraf, Chairman, Wahid Group</div>
+      </div>
+    </div>
     <div class="slide" data-base="slider1"></div>
     <div class="slide" data-base="slider2"></div>
   </div>
   <button class="arrow prev" id="prevBtn" aria-label="Previous">&#10094;</button>
   <button class="arrow next" id="nextBtn" aria-label="Next">&#10095;</button>
-  <div class="ny-overlay">
-    <img src="ceo.jpg" alt="Chaudhry Muhammad Ashraf">
-    <div class="ny-small">Welcome to Wahid Group</div>
-    <h1>Happy New Year 2027</h1>
-    <div class="ny-welcome">Towards Excellence, Together</div>
-    <div class="ny-by">Best wishes from Chaudhry Muhammad Ashraf, Chairman, Wahid Group</div>
-  </div>
 </div>
 
 <section>
@@ -457,8 +465,8 @@
 </div>
 
 <script>
-  // Slider (arrow buttons only)
-  var idx = 0, total = 2;
+  // Slider (arrow buttons only) - 3 slides: New Year + two old ones
+  var idx = 0, total = 3;
   var slides = document.getElementById('slides');
   function show(i) { idx = (i + total) % total; slides.style.transform = 'translateX(-' + (idx * 100) + '%)'; }
   document.getElementById('prevBtn').onclick = function () { show(idx - 1); };
